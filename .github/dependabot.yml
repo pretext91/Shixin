@@ -8,3 +8,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      qt:
+        patterns:
+          - "pyside6-essentials"
+          - "shiboken6"
