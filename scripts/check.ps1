@@ -21,7 +21,9 @@ try {
         [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$null, [ref]$parseErrors)
         if ($parseErrors.Count -gt 0) { throw $parseErrors[0] }
     }
-    Invoke-ShixinCheck -m unittest discover -s tests -v
+    foreach ($suite in Get-ChildItem tests -Filter "test_*.py") {
+        Invoke-ShixinCheck -X faulthandler -m unittest discover -s tests -p $suite.Name -v
+    }
     foreach ($scale in '1.25','1.5','2') {
         $env:QT_SCALE_FACTOR = $scale
         Invoke-ShixinCheck -m unittest discover -s tests -p test_dropdown.py

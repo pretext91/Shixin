@@ -122,7 +122,7 @@ class WindowTests(unittest.TestCase):
             w.pick("群B", "群聊")
             w.confirm.click()
             self.assertEqual(len(w.data.rules), 2)
-            w.busy = True
+            w.next_scan = float("inf")
             w.queue.put(("scan", w.generation, ({"群B": frame("旧")}, None)))
             w.tick()
             w.queue.put(
@@ -141,7 +141,7 @@ class WindowTests(unittest.TestCase):
                 ("scan", w.generation, ({"群B": frame("撤销后不得接收")}, None))
             )
             w.confirm.click()
-            w.busy = True
+            w.next_scan = float("inf")
             w.tick()
             self.assertEqual(len(w.data.rows), 0)
             self.assertEqual(
