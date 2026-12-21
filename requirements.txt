@@ -1,0 +1,3 @@
+# Windows x64 / CPython 3.11–3.13
+PySide6-Essentials==6.10.3 --hash=sha256:051a70e2df79cf1c012a208ad82a98e8de23ca7fe3b0f3344d07152d15705b59
+shiboken6==6.10.3 --hash=sha256:38261c88e87a1c32d1302b642b755470d2369c78af3c7d7d9e95d631f79b556c
