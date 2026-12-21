@@ -748,9 +748,30 @@ class Window(QMainWindow):
 
 
 def run():
+    if "--smoke-test" in sys.argv:
+        os.environ["QT_QPA_PLATFORM"] = "offscreen"
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
+    if "--smoke-test" in sys.argv:
+        from tempfile import TemporaryDirectory
+
+        from PySide6.QtGui import QImage
+
+        with TemporaryDirectory() as tmp:
+            base = Path(__file__).parent
+            if not (base / "qq_preview.ps1").is_file():
+                sys.exit(2)
+            for asset in ("tick.svg", "chevron.svg"):
+                if QImage(str(base / asset)).isNull():
+                    sys.exit(3)
+            window = Window(Path(tmp))
+            window.tick_timer.stop()
+            window.show()
+            app.processEvents()
+            ok = not window.grab().isNull()
+            window.quit_bridge()
+            sys.exit(0 if ok else 4)
     folder = Path(os.environ["LOCALAPPDATA"]) / "Shixin" / "Preview"
     folder.mkdir(exist_ok=True, parents=True)
     lock = QLockFile(str(folder / "app.lock"))
