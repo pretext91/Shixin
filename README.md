@@ -1,8 +1,12 @@
+![拾信像素邮路](docs/cover.png)
+
 # 拾信 Shixin
+
+[English](README.en.md) · [下载 Windows 版](https://github.com/pretext91/Shixin/releases/latest) · [路线图](ROADMAP.md)
 
 **让 Windows QQ 的重要消息及时提醒你，并为 Dot 留下短期上下文。**
 
-Windows x64 · Python 3.11–3.13 · 开发预览版 · [MITNC-1.0](LICENSE)
+Windows x64 · 安装版与便携版已包含 Python · [MITNC-1.0](LICENSE)
 
 ![拾信像素邮路主窗口，使用虚构数据演示](docs/拾信.png)
 
@@ -21,6 +25,15 @@ Windows x64 · Python 3.11–3.13 · 开发预览版 · [MITNC-1.0](LICENSE)
 Agent 请按[安装与验收说明](docs/agent-install.md)执行。
 
 ## 安装与启动
+
+在装有桌面 QQ 和 Windows PowerShell 的 Windows x64 电脑上，从[最新版](https://github.com/pretext91/Shixin/releases/latest)下载一种即可。
+
+- **安装版** 选文件名带 Setup 的 EXE，安装后从开始菜单打开 Shixin。
+- **便携版** 选文件名以 win-x64.zip 结尾的压缩包，完整解压后打开 Shixin.exe。
+
+当前发行包未签名。运行前在 PowerShell 用 `Get-FileHash .\下载的文件名` 对照同一版本的 SHA256SUMS.txt。升级前请用「退出拾信」关闭旧版。三种启动方式共用同一份本机数据，卸载会保留名单与缓存。
+
+### 从源码启动
 
 1. 在 Windows x64 上安装 64 位 CPython 3.11、3.12 或 3.13，确保终端能运行 `python --version`。需要系统 Windows PowerShell 和桌面版 QQ。
 2. 下载并解压源码，进入项目根目录。首次运行 `setup.cmd` 创建独立环境并安装带哈希校验的依赖。首次安装需要联网或预先准备好 wheel。

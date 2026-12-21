@@ -37,5 +37,25 @@ QQ 子进程通过标准输入接收换行分隔的名单，使用 UTF-8 再转 
 
 1. 在干净副本中按 [贡献指南](../CONTRIBUTING.md) 安装、运行测试，检查 Windows CI 三个 Python 版本。更新 PySide6 时同步检查 shiboken6 和 win_amd64 wheel 的 SHA-256，使用官方 PyPI 文件信息核对。
 2. 用测试账号或合成数据检查空名单、重名、免打扰预览、断开恢复、托盘退出、Dot 文件刷新。不要在使用中的个人资料目录做破坏性测试。
-3. 检查更新日志、许可证、截图、压缩包内容、提交作者和完整历史。首次公开前设置私密安全报告渠道、分支保护与必需检查。
+3. 检查更新日志、许可证、截图、压缩包内容、提交作者和完整历史。确认私密漏洞报告和 main 的三项必需检查仍已启用。
 4. 经维护者确认版本与发布范围后再打标签和发布。源码包用 `git archive --format=zip --prefix=Shixin/ -o ../Shixin-source.zip HEAD` 生成。不要直接压缩工作目录。
+
+## Windows x64 打包
+
+使用干净的 Python 3.13 x64 环境，安装 Inno Setup 6.7.4。编译器下载地址和 SHA-256 见 [Release 工作流](../.github/workflows/release.yml)。在仓库根目录执行以下命令，将 ISCC.exe 替换为本机编译器完整路径。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: --require-hashes -r requirements-dev.txt -r requirements-build.txt
+.\scripts\check.ps1
+.\.venv\Scripts\python.exe scripts/build.py v0.1.0 --iscc ISCC.exe
+```
+
+产物在 dist。构建会重新生成 dist/Shixin，不要将个人文件放在这个目录。更新 Qt 时同步核对 packaging 下的许可和源码链接。
+
+## 发行流程
+
+- 通过 PR 更新 CHANGELOG.md 和 docs/release-notes.md，等待三个 Windows 检查全部通过再合并。单人维护时无需额外批准。
+- 在 Actions 手动运行 Release 会以 v0.0.0 演练，不会发布。检查临时目录安装、自检和卸载结果。
+- 在已验证的 main 提交上执行 `git tag -a vX.Y.Z -m "Shixin vX.Y.Z"`，再执行 `git push origin refs/tags/vX.Y.Z`。将 X.Y.Z 换成实际版本。标签会触发测试、打包和 GitHub Release 发布。
+- 逐个下载 EXE 和 ZIP，核对 SHA256SUMS.txt。发布失败先检查 Actions 日志和已有附件。修复代码时发布新补丁版本，保留旧标签。
